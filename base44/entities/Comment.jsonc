@@ -1,0 +1,24 @@
+{
+  "name": "Comment",
+  "type": "object",
+  "properties": {
+    "ideaId": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string"
+    },
+    "authorName": {
+      "type": "string"
+    },
+    "authorAvatar": {
+      "type": "string",
+      "format": "uri"
+    }
+  },
+  "required": [
+    "ideaId",
+    "content",
+    "authorName"
+  ]
+}

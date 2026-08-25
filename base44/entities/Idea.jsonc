@@ -1,0 +1,165 @@
+{
+  "name": "Idea",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "Draft",
+        "Proposal",
+        "Review",
+        "Voting",
+        "Approved",
+        "Implemented",
+        "On Hold",
+        "Vetoed"
+      ],
+      "default": "Draft"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Content",
+        "Community",
+        "Product",
+        "Operations",
+        "Marketing",
+        "Other"
+      ],
+      "default": "Other"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "default": "Medium"
+    },
+    "impact": {
+      "type": "string",
+      "enum": [
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "default": "Medium"
+    },
+    "votesUp": {
+      "type": "number",
+      "default": 0
+    },
+    "votesDown": {
+      "type": "number",
+      "default": 0
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updatedAt": {
+      "type": "number"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "action": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "createdBy": {
+      "type": "string",
+      "description": "Name of the user who created the idea."
+    },
+    "authorAvatar": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL of the author's avatar."
+    },
+    "ai_synopsis": {
+      "type": "string",
+      "description": "An AI-generated summary of the idea."
+    },
+    "ai_estimated_rollout_time": {
+      "type": "string",
+      "description": "An AI-generated estimated rollout time for the idea."
+    },
+    "ai_suggestions": {
+      "type": "array",
+      "description": "AI-generated campaign/content suggestions tailored to the idea",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "caption": {
+            "type": "string"
+          },
+          "hashtags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "recommended_post_times": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "title",
+    "content",
+    "stage"
+  ],
+  "rls": {}
+}

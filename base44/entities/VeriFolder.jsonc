@@ -1,0 +1,67 @@
+{
+  "name": "VeriFolder",
+  "type": "object",
+  "properties": {
+    "character_id": {
+      "type": "string",
+      "description": "Reference to VeriProfile.id"
+    },
+    "name": {
+      "type": "string",
+      "description": "Folder or section name"
+    },
+    "section": {
+      "type": "string",
+      "enum": [
+        "Tattoos",
+        "Seals",
+        "AltHairstyles",
+        "AltOutfits",
+        "Misc",
+        "Custom"
+      ],
+      "description": "Top-level section this folder belongs to"
+    },
+    "parent_id": {
+      "type": "string",
+      "description": "Optional parent folder id for subfolders"
+    },
+    "cover_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Cover image for the folder"
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional description/notes about this folder"
+    }
+  },
+  "required": [
+    "character_id",
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "leadmod",
+            "mod",
+            "viewer"
+          ]
+        }
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "leadmod"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "WaterIntake",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "cups_completed": {
+      "type": "number",
+      "default": 0
+    },
+    "target_cups": {
+      "type": "number",
+      "default": 8
+    }
+  },
+  "required": [
+    "date"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

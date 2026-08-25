@@ -1,0 +1,90 @@
+{
+  "name": "VeriProfile",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Character name"
+    },
+    "avatar": {
+      "type": "string",
+      "format": "uri",
+      "description": "Avatar or reference image"
+    },
+    "theme_song_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Theme song link (YouTube, etc.)"
+    },
+    "likes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dislikes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "lore": {
+      "type": "string",
+      "description": "Backstory and lore (supports rich text as markdown/HTML)"
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "birthday": {
+      "type": "string",
+      "format": "date"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "color_palette": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of brand colors (hex)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Misc notes"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "leadmod",
+            "mod",
+            "viewer"
+          ]
+        }
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "leadmod"
+          ]
+        }
+      }
+    }
+  }
+}

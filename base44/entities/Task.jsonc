@@ -1,0 +1,129 @@
+{
+  "name": "Task",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "dueDate": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assignedDate": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "urgent",
+        "high",
+        "normal",
+        "low"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_queue",
+        "working_on",
+        "done"
+      ]
+    },
+    "assigneeId": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "visibility": {
+      "type": "string",
+      "enum": [
+        "public",
+        "private"
+      ]
+    },
+    "coverImage": {
+      "type": "string",
+      "format": "uri"
+    },
+    "estMins": {
+      "type": "number"
+    },
+    "actualMins": {
+      "type": "number"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "reference",
+              "attachment",
+              "image"
+            ]
+          }
+        }
+      }
+    },
+    "category": {
+      "type": "string",
+      "description": "Task category (e.g., Ops, Content, Community, Personal)"
+    },
+    "type": {
+      "type": "string",
+      "description": "Task type (e.g., Bug, Feature, Chore, Reminder)"
+    },
+    "links": {
+      "type": "array",
+      "description": "External links related to this task",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string"
+          },
+          "thumbnail": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  },
+  "required": [
+    "title",
+    "priority",
+    "status",
+    "visibility"
+  ]
+}

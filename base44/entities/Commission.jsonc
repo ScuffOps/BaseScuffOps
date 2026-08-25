@@ -1,0 +1,187 @@
+{
+  "name": "Commission",
+  "type": "object",
+  "properties": {
+    "artist": {
+      "type": "string"
+    },
+    "artist_handles": {
+      "type": "object",
+      "properties": {
+        "discord": {
+          "type": "string"
+        },
+        "vgen": {
+          "type": "string"
+        },
+        "twitter": {
+          "type": "string"
+        },
+        "deviantart": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        }
+      }
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "Skeb",
+        "DeviantArt",
+        "Twitter",
+        "VGen",
+        "Discord",
+        "Etsy",
+        "Fiverr",
+        "Direct",
+        "Other"
+      ]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "L2D",
+        "CG",
+        "PfP",
+        "Bust",
+        "Waist",
+        "Thigh-Up",
+        "Full",
+        "GFX",
+        "Brand",
+        "Outfit",
+        "Banner",
+        "Emote",
+        "Overlay",
+        "Logo",
+        "Other"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "requested",
+        "waitlisted",
+        "accepted",
+        "sketch",
+        "wip",
+        "revisions",
+        "final",
+        "completed",
+        "cancelled"
+      ],
+      "default": "requested"
+    },
+    "payment": {
+      "type": "number"
+    },
+    "budget": {
+      "type": "number"
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date"
+    },
+    "usage_rights": {
+      "type": "string",
+      "enum": [
+        "full_commercial",
+        "streaming",
+        "personal",
+        "limited_commercial",
+        "other"
+      ],
+      "default": "streaming"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Veri_1_5",
+        "Veri_2_0",
+        "GFX",
+        "Branding",
+        "Merch",
+        "Mascot",
+        "Community",
+        "Other"
+      ],
+      "default": "Other"
+    },
+    "description": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "reference_links": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "commission_links": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "thumbnail": {
+      "type": "string",
+      "format": "uri"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "reference",
+              "sketch",
+              "wip",
+              "final",
+              "other"
+            ]
+          },
+          "thumbnail": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "artist",
+    "platform",
+    "type",
+    "status"
+  ],
+  "rls": {
+    "write": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "user"
+          ]
+        }
+      }
+    }
+  }
+}

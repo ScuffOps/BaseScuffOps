@@ -1,0 +1,61 @@
+{
+  "name": "Contact",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Artist",
+        "Mod",
+        "Homies",
+        "VTuber",
+        "Business",
+        "Memory",
+        "Brand",
+        "Manager",
+        "Other"
+      ]
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "bio": {
+      "type": "string"
+    },
+    "avatar": {
+      "type": "string",
+      "format": "uri"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "backlinks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "archived": {
+      "type": "boolean",
+      "default": false,
+      "description": "If true, hides from active lists"
+    }
+  },
+  "required": [
+    "name",
+    "category",
+    "links"
+  ]
+}

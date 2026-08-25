@@ -1,0 +1,38 @@
+{
+  "name": "VeriAsset",
+  "type": "object",
+  "properties": {
+    "folder_id": {
+      "type": "string",
+      "description": "Reference to VeriFolder.id"
+    },
+    "title": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Asset URL (image or page)"
+    },
+    "thumb_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Thumbnail URL (optional)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notes explaining tattoos, hairstyle variations, etc."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "folder_id",
+    "title",
+    "url"
+  ]
+}

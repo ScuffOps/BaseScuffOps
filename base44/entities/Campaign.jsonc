@@ -1,0 +1,96 @@
+{
+  "name": "Campaign",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Campaign name"
+    },
+    "brand": {
+      "type": "string",
+      "description": "Brand/client name"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planning",
+        "active",
+        "paused",
+        "completed",
+        "cancelled"
+      ],
+      "default": "planning"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "budget": {
+      "type": "number",
+      "description": "Total campaign budget"
+    },
+    "spent": {
+      "type": "number",
+      "description": "Amount spent so far"
+    },
+    "target_metrics": {
+      "type": "object",
+      "properties": {
+        "reach": {
+          "type": "number"
+        },
+        "engagement": {
+          "type": "number"
+        },
+        "conversions": {
+          "type": "number"
+        }
+      }
+    },
+    "description": {
+      "type": "string",
+      "description": "Campaign brief/description"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "urgent"
+      ],
+      "default": "medium"
+    }
+  },
+  "required": [
+    "name",
+    "brand",
+    "start_date"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "leadmod"
+          ]
+        }
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "leadmod"
+          ]
+        }
+      }
+    }
+  }
+}

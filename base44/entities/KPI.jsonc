@@ -1,0 +1,48 @@
+{
+  "name": "KPI",
+  "type": "object",
+  "properties": {
+    "metric_name": {
+      "type": "string"
+    },
+    "value": {
+      "type": "number"
+    },
+    "previous_value": {
+      "type": "number"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "revenue",
+        "productivity",
+        "engagement"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "metric_name",
+    "value",
+    "category",
+    "date"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

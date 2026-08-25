@@ -1,0 +1,62 @@
+{
+  "name": "BrainDumpItem",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "note",
+        "doodle",
+        "sticky",
+        "dm_tracker",
+        "gallery_pin"
+      ]
+    },
+    "content": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "unsorted": {
+      "type": "boolean",
+      "default": true
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "color": {
+      "type": "string"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "created_by_name": {
+      "type": "string",
+      "description": "Display name of the creator for UI purposes"
+    },
+    "width": {
+      "type": "number",
+      "description": "Sticky note width in pixels"
+    },
+    "height": {
+      "type": "number",
+      "description": "Sticky note height in pixels"
+    }
+  },
+  "required": [
+    "type",
+    "content"
+  ],
+  "rls": {}
+}

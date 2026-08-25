@@ -1,0 +1,95 @@
+{
+  "name": "LogEntry",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "start": {
+      "type": "string"
+    },
+    "end": {
+      "type": "string"
+    },
+    "loggedBy": {
+      "type": "string"
+    },
+    "collaborators": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "game": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "vodUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "clipUrls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "moments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "t": {
+            "type": "string",
+            "description": "Timestamp as HH:MM:SS or MM:SS relative to stream start"
+          },
+          "note": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "tz": {
+      "type": "string",
+      "enum": [
+        "PST"
+      ]
+    },
+    "rating": {
+      "type": "number"
+    },
+    "avg_ccv": {
+      "type": "number",
+      "description": "Average concurrent viewers (Twitch)"
+    },
+    "peak_ccv": {
+      "type": "number",
+      "description": "Peak concurrent viewers (Twitch)"
+    },
+    "twitch_engagement": {
+      "type": "number",
+      "description": "Engagement percentage for the stream"
+    },
+    "thumbnail": {
+      "type": "string",
+      "format": "uri",
+      "description": "Stream thumbnail image URL"
+    }
+  },
+  "required": [
+    "date",
+    "start",
+    "loggedBy",
+    "tz"
+  ]
+}

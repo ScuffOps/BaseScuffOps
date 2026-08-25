@@ -1,0 +1,56 @@
+{
+  "name": "License",
+  "type": "object",
+  "properties": {
+    "item_name": {
+      "type": "string",
+      "description": "Name of the licensed item (e.g., 'Roboto Font', 'Stream Starting Music')"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Who owns the license (e.g., 'Google', 'StreamBeats')"
+    },
+    "scope": {
+      "type": "string",
+      "description": "Scope of use (e.g., 'Personal & Commercial Use', 'Streaming Only')"
+    },
+    "proof_link": {
+      "type": "string",
+      "format": "uri",
+      "description": "Link to the license agreement or proof of purchase"
+    },
+    "expiry_date": {
+      "type": "string",
+      "format": "date",
+      "description": "When the license expires, if ever"
+    }
+  },
+  "required": [
+    "item_name",
+    "owner",
+    "scope"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "user",
+            "admin",
+            "leadmod"
+          ]
+        }
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "leadmod"
+          ]
+        }
+      }
+    }
+  }
+}

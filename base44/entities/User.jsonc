@@ -44,5 +44,15 @@
       "type": "string",
       "format": "date-time"
     }
-  }
+  },
+  "required": [
+    "bio",
+    "displayName",
+    "avatar",
+    "timezone",
+    "accent_primary",
+    "accent_secondary",
+    "user_notes",
+    "lastLogin"
+  ]
 }

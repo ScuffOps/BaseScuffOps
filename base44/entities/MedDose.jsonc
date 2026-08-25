@@ -1,0 +1,42 @@
+{
+  "name": "MedDose",
+  "type": "object",
+  "properties": {
+    "medication_id": {
+      "type": "string",
+      "description": "Reference to Medication entity"
+    },
+    "name": {
+      "type": "string",
+      "description": "Medication display name"
+    },
+    "scheduled_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When dose is scheduled"
+    },
+    "taken_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When dose was actually taken"
+    },
+    "logged_by": {
+      "type": "string",
+      "description": "User who logged this dose"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notes about this dose"
+    },
+    "skipped": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "medication_id",
+    "name",
+    "scheduled_time"
+  ],
+  "rls": {}
+}

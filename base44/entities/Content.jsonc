@@ -1,0 +1,133 @@
+{
+  "name": "Content",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Content title"
+    },
+    "creator_id": {
+      "type": "string",
+      "description": "Reference to Creator entity"
+    },
+    "campaign_id": {
+      "type": "string",
+      "description": "Reference to Campaign entity"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "youtube",
+        "tiktok",
+        "instagram",
+        "twitter",
+        "twitch",
+        "linkedin"
+      ]
+    },
+    "content_type": {
+      "type": "string",
+      "enum": [
+        "video",
+        "post",
+        "story",
+        "reel",
+        "short",
+        "stream",
+        "article"
+      ],
+      "description": "Type of content"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "in_review",
+        "approved",
+        "scheduled",
+        "published",
+        "rejected"
+      ],
+      "default": "draft"
+    },
+    "scheduled_date": {
+      "type": "string",
+      "format": "datetime"
+    },
+    "published_date": {
+      "type": "string",
+      "format": "datetime"
+    },
+    "description": {
+      "type": "string",
+      "description": "Content description/caption"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Content tags"
+    },
+    "performance": {
+      "type": "object",
+      "properties": {
+        "views": {
+          "type": "number"
+        },
+        "likes": {
+          "type": "number"
+        },
+        "comments": {
+          "type": "number"
+        },
+        "shares": {
+          "type": "number"
+        },
+        "engagement_rate": {
+          "type": "number"
+        }
+      }
+    },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "submitted",
+              "approved"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "title",
+    "creator_id",
+    "platform",
+    "content_type"
+  ],
+  "rls": {
+    "write": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "admin",
+            "leadmod"
+          ]
+        }
+      }
+    }
+  }
+}

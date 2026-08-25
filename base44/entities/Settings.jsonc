@@ -1,0 +1,33 @@
+{
+  "name": "Settings",
+  "type": "object",
+  "properties": {
+    "tipsEnabled": {
+      "type": "boolean"
+    },
+    "medReminders": {
+      "type": "boolean"
+    },
+    "allow_password_login": {
+      "type": "boolean",
+      "default": false,
+      "description": "Display-only flag; platform does not support password auth."
+    },
+    "require_email_domain": {
+      "type": "boolean",
+      "default": false,
+      "description": "If true, only users with an allowed email domain can use the app."
+    },
+    "allowed_email_domains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of allowed email domains, e.g., ['company.com']"
+    }
+  },
+  "required": [
+    "tipsEnabled",
+    "medReminders"
+  ]
+}
